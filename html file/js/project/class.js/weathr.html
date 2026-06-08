@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    min-height:100vh;
+    padding-right:80px;
+    background-image:url("https://images.unsplash.com/photo-1500740516770-92bd004b996e?w=1200");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+.container{
+    width:350px;
+    min-height:400px;
+    background:rgba(0,0,0,0.6);
+    color:white;
+    padding:15px;
+    border-radius:10px;
+}
+
+.search{
+    display:flex;
+    gap:8px;
+    margin-bottom:20px;
+}
+
+.search input{
+    flex:1;
+    padding:10px;
+}
+
+.search button{
+    padding:10px 14px;
+    cursor:pointer;
+}
+
+.weather{
+    margin-top:20px;
+}
+
+.temp{
+    font-size:60px;
+    font-weight:bold;
+}
+
+.city{
+    font-size:30px;
+}
+
+.time{
+    margin-top:10px;
+}
+
+.details{
+    margin-top:80px;
+}
+
+.details h3{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    margin:15px 0;
+}
+
+.head{
+    position:absolute;
+    top:30px;
+    left:40px;
+    color:white;
+    font-size:40px;
+    text-transform:capitalize;
+}
+.other{
+    position:absolute;
+    top:300px;
+    right:500px;
+    color:white;
+    font-size:20px;
+    text-transform:capitalize;
+}
+</style>
+</head>
+
+<body>
+<h1 class="head">weather</h1>
+
+<div class="other">
+    <div class="temp">42&deg;C</div>
+    <div class="city">Delhi</div>
+</div>
+
+<div class="container">
+    <div class="search">
+        <input type="text" placeholder="Enter City">
+        <button>Search</button>
+    </div>
+
+    <div class="weather">
+        
+        <div class="time">
+            14:19<br>
+            Thursday, 04 Jun 2026
+        </div>
+    </div>
+
+    <div class="details">
+        <h3>Weather Details</h3>
+
+        <div class="row">
+            <span>City</span>
+            <span>Delhi</span>
+        </div>
+
+        <div class="row">
+            <span>Temperature</span>
+            <span>42&deg;C</span>
+        </div>
+
+        <div class="row">
+            <span>Humidity</span>
+            <span>16%</span>
+        </div>
+
+        <div class="row">
+            <span>Wind Speed</span>
+            <span>0.79 km/h</span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

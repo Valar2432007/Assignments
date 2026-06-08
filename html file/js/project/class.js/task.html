@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My To-Do App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#9bd2f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:600px;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:10px;
+    font-size:16px;
+    border:2px solid #ddd;
+    border-radius:5px;
+}
+
+.add-btn{
+    background:green;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.add-btn:hover{
+    background:darkgreen;
+}
+
+ul{
+    list-style:none;
+    margin-top:20px;
+}
+
+li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#beb3e1;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:5px;
+    border:1px solid #ddd;
+}
+
+.task.completed{
+    text-decoration:line-through;
+    color:gray;
+}
+
+.buttons button{
+    margin-left:5px;
+    border:none;
+    padding:8px 12px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.edit{
+    background:#007bff;
+    color:white;
+}
+
+.done{
+    background:#28a745;
+    color:white;
+}
+
+.delete{
+    background:#dc3545;
+    color:white;
+}
+.h1{
+    font-size: 24px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>My To-Do App</h1>
+
+    <div class="input-box">
+        <input type="text" id="taskInput" placeholder="Enter task">
+        <button class="add-btn" onclick="addTask()">Add new</button>
+    </div>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+
+function addTask(){
+
+    let input = document.getElementById("taskInput");
+    let taskText = input.value.trim();
+
+    if(taskText === ""){
+        alert("Please enter a task");
+        return;
+    }
+
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+        <span class="task">${taskText}</span>
+
+        <div class="buttons">
+            <button class="edit" onclick="editTask(this)">Edit</button>
+            <button class="delete" onclick="deleteTask(this)">Delete</button>
+        </div>
+    `;
+
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = "";
+}
+
+function editTask(button){
+
+    let task = button.parentElement.previousElementSibling;
+
+    let newText = prompt("Edit Task", task.innerText);
+
+    if(newText !== null && newText.trim() !== ""){
+        task.innerText = newText;
+    }
+}
+
+function deleteTask(button){
+
+    let result = confirm("Delete this task is complied?");
+
+    if(result){
+        button.parentElement.parentElement.remove();
+    }
+}
+document.getElementById("taskInput").addEventListener("keypress",function(event){
+
+    if(event.key === "Enter"){
+        addTask();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

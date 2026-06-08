@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOM Color Changer</title>
+
+<style>
+
+.box{
+    width:100px;
+    height:100px;
+    display:inline-block;
+    margin:10px;
+    cursor:pointer;
+    border:2px solid black;
+}
+
+#red{
+    background-color:red;
+}
+
+#blue{
+    background-color:blue;
+}
+
+#green{
+    background-color:green;
+}
+
+#yellow{
+    background-color:yellow;
+}
+
+button{
+    padding:10px 20px;
+    margin:20px 10px;
+}
+
+</style>
+
+</head>
+<body>
+
+<h2>Background Color Changer</h2>
+
+<div class="box" id="red"></div>
+<div class="box" id="blue"></div>
+<div class="box" id="green"></div>
+<div class="box" id="yellow"></div>
+
+<br>
+
+<button id="reset">Reset</button>
+
+<script>
+
+// Select boxes
+let red = document.getElementById("red");
+let blue = document.getElementById("blue");
+let green = document.getElementById("green");
+let yellow = document.getElementById("yellow");
+
+let reset = document.getElementById("reset");
+
+// Change background color
+
+red.addEventListener("click", function(){
+    document.body.style.backgroundColor = "red";
+});
+
+blue.addEventListener("click", function(){
+    document.body.style.backgroundColor = "blue";
+});
+
+green.addEventListener("click", function(){
+    document.body.style.backgroundColor = "green";
+});
+
+yellow.addEventListener("click", function(){
+    document.body.style.backgroundColor = "yellow";
+});
+
+// Reset button
+
+reset.addEventListener("click", function(){
+    document.body.style.backgroundColor = "white";
+});
+
+</script>
+
+</body>
+</html>

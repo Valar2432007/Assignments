@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<body>
+    <div class="calculator">
+    <div class="screen">
+        <p class="output">0</p>
+    </div>
+
+    <div class="keys">
+        <div class="keypads">
+            <div class="row">
+            <div class="digits">1</div>
+            <div class="digits">2</div>
+            <div class="digits">3</div>
+            <div class="digits plus">+</div>
+            </div>
+            <br>
+            <div class="row">
+            <div class="digits">4</div>
+            <div class="digits">5</div>
+            <div class="digits">6</div>
+            <div class="digits minus">-</div>
+            </div>
+            <br>
+            <div class="row">
+            <div class="digits">7</div>
+            <div class="digits">8</div>
+            <div class="digits">9</div>
+            <div class="digits multi">*</div>
+            </div>
+            <br>
+            <div class="row">
+            <div class="digits">0</div>
+            <div class="digits divide">/</div>
+            <div class="digits equal">=</div>
+            <div class="digits equal">C</div>
+        </div>
+    </div>
+</div>
+<style>
+
+.body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.calculator{
+    padding:20px;
+}
+
+.output{
+    margin:0;
+    font-size:24px;
+}
+
+.row{
+    display:flex;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.digits{
+    width:50px;
+    height:50px;
+    border:1px solid black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+}
+</style>
+<script>
+    const output = document.querySelector(".output");
+const buttons = document.querySelectorAll(".digits");
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        const value = button.textContent;
+
+        if (value === "=") {
+            try {
+                output.textContent = eval(output.textContent);
+            } catch {
+                output.textContent = "Error";
+            }
+        }
+        else if (value === "C") {
+            output.textContent = "0";
+        }
+        else {
+            if (output.textContent === "0") {
+                output.textContent = value;
+            } else {
+                output.textContent += value;
+            }
+        }
+    });
+});
+</script>
+</body>
+</html>
